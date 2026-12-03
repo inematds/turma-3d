@@ -1,0 +1,16 @@
+{
+ "titulo": "O café da manhã",
+ "voz": { "ref": "nei", "exaggeration": 0.6, "cfg_weight": 0.6, "temperature": 0.75 },
+ "velocidade": 1.12, "pausa": 0.22, "inicio": 0.35, "cauda": 1.2,
+ "falas": [
+  { "id": "01-cafe", "texto": "Todo dia eu deixava um café pra minha colega de casa.", "destaque": ["café"] },
+  { "id": "02-bilhete", "texto": "Com um bilhete: bom dia!", "destaque": ["bilhete"] },
+  { "id": "03-dia1", "texto": "Dia um. Ela nem tocou na xícara." },
+  { "id": "04-dia5", "texto": "Dia cinco. Ela respondeu no bilhete: sem açúcar, por favor.", "destaque": ["açúcar"] },
+  { "id": "05-dia12", "texto": "Dia doze. Veio um desenho de sorriso.", "destaque": ["sorriso"] },
+  { "id": "06-dia20", "texto": "Dia vinte. Eu perdi a hora." },
+  { "id": "07-vazio", "texto": "Mesa vazia. Sem café, sem bilhete." },
+  { "id": "08-dia21", "texto": "Dia vinte e um. Acordei com isso.", "pausa": 2.6 },
+  { "id": "09-convite", "texto": "Que hábito seu faria falta pra alguém? Faça a sua história, grátis no inema ponto club.", "destaque": ["grátis"] }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "titulo": "O Teo na cozinha",
+ "voz": { "ref": "nei", "exaggeration": 0.6, "cfg_weight": 0.6, "temperature": 0.75 },
+ "velocidade": 1.12, "pausa": 0.3, "inicio": 0.35, "cauda": 1.6,
+ "falas": [
+  { "id": "01-ideia", "texto": "O Teo resolveu aprender a cozinhar.", "destaque": ["cozinhar"] },
+  { "id": "02-tentativa1", "texto": "Tentativa um: queimou tudo." },
+  { "id": "03-tentativa2", "texto": "Tentativa dois: a Lia pediu mais.", "destaque": ["mais"] }
+ ]
+}

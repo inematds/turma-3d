@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turma 3D: una frase se convierte en un corto 3D con los mismos muñecos</title>
+<meta name="description" content="Kit gratis de INEMA: tú escribes una frase, la IA arma las tomas y sale un corto 3D vertical de 30 segundos, siempre con la misma pandilla de muñecos. Sin generador de video de pago.">
+<meta property="og:title" content="Turma 3D: una frase se convierte en un corto 3D con los mismos muñecos">
+<meta property="og:description" content="Kit gratis de INEMA: tú escribes una frase, la IA arma las tomas y sale un corto 3D vertical de 30 segundos, siempre con la misma pandilla de muñecos. Sin generador de video de pago.">
+<meta property="og:image" content="https://inematds.github.io/turma-3d/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/turma-3d/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/turma-3d/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/turma-3d/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:start}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+
+  /* turma-3d */
+  .quem{grid-template-columns:124px minmax(0,1fr)}
+  @media (max-width:480px){.quem{grid-template-columns:1fr}}
+  .hero .f1 img{aspect-ratio:4/3}
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .clip{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .clip video,.clip img{display:block;width:100%;height:auto}
+  .rot4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font:800 clamp(.7rem,1.6vw,1rem) Sora,sans-serif;letter-spacing:.04em;padding:10px 0;background:var(--card)}
+  .filme{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:center;margin-top:26px}
+  .filme video{width:100%;border-radius:16px;border:1px solid var(--line);display:block;background:#000}
+  .jeito-l.larga{grid-template-columns:1fr}
+  @media (max-width:640px){.tabela-wrap{background:none}.tabela{min-width:0}.tabela thead th:first-child{display:none}.tabela tr{display:grid;grid-template-columns:1fr 1fr}.tabela tbody th{grid-column:1/-1;white-space:normal;padding-bottom:0}.tabela tbody td{border-top:none;overflow-wrap:anywhere}.tabela-wrap::before{display:none}}
+  .so-cel{display:none;position:relative}.so-cel b{position:absolute;background:#0c0c10;color:#FACC15;font:800 .75rem Sora,sans-serif;padding:.35em .6em;border-radius:6px}
+  @media (max-width:640px){.so-pc{display:none}.so-cel{display:block}}
+  @media (max-width:900px){.hero .wrap{grid-template-areas:"top" "f2" "bot" "f1"}.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}.filme{grid-template-columns:1fr}.filme video{max-width:320px;margin:0 auto}}
+</style>
+<style>.hero .f1 img{aspect-ratio:auto;object-fit:cover}.jeito-l .jl-diag{max-width:260px}.clip.alto{max-width:260px;margin:0 auto}.duas-img{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style>
+
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca"><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span class="sep" aria-hidden="true">-</span><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <nav class="menu" aria-label="Secciones"><a href="#filme">El ejemplo</a><a href="#partes">Las 4 ideas</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./" aria-current="true">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top"><h1><span class="marcao"><span class="vigia">Turma 3D</span> <span class="esp">kit gratis</span></span><span class="vh">: </span><span class="manchete"><span class="l">Una frase se convierte en un corto 3D.</span> <span class="l">La pandilla es siempre la misma.</span> <span class="l"><em>Sin generador de pago.</em></span></span></h1>
+  <p class="lead">Tú quieres publicar historias animadas cortas con personajes que el público reconoce. Con este kit, escribes la idea en una frase, la IA escribe los diálogos y las escenas, tú apruebas, y el computador dibuja un corto 3D vertical, de unos 30 segundos, con los mismos muñecos de siempre.</p></div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Turma 3D: una frase se convierte en un corto animado" width="1400" height="788"></figure>
+  <div class="h-bot"><div class="cta"><a class="btn" id="copiarTopo" href="#comecar">Copiar el pedido y empezar</a><a class="btn ghost" href="#filme">Ver el episodio de ejemplo</a></div>
+  <ul class="fatos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y abierto. Tú pegas un pedido y la IA escribe el episodio.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas un computador y la suscripción de Claude o de Codex.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: el ejemplo de 33 segundos se dibujó en menos de 30 segundos, con tarjeta de video NVIDIA.</span></li></ul></div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Tres escenas del episodio de ejemplo: Teo sirve el café, el despertador marca las 9:40, Teo recibe el café en la cama" width="1350" height="800"></figure>
+</div></header>
+<main>
+<section id="resumo"><div class="wrap"><div class="col"><p class="kicker">En una frase</p>
+  <p class="frase"><strong>Tú quieres una serie de cortos animados con personajes fijos, sin pagar un generador de video y sin que el personaje cambie de cara en cada escena.</strong> Este kit trae la pandilla de muñecos 3D, tres cuartos amueblados (dormitorio, cocina y sala), los gráficos para redes sociales y el prompt que convierte tu idea en un episodio.</p>
+  <ul class="tres-j"><li><b>La pandilla</b>: muñecos de juguete con ojos, cejas, boca y brazos que se mueven.</li><li><b>El episodio</b>: un solo archivo, con las escenas atadas a las palabras del diálogo.</li><li><b>El prompt</b>: la IA escribe primero el texto y solo dibuja después de tu "aprobado".</li></ul>
+  <p class="mut" style="margin-top:14px">Ningún generador de video con IA entra en la película: todo lo dibuja código en tu computador.</p></div></div></section>
+<section id="filme"><div class="wrap"><p class="kicker">El ejemplo</p><h2>El desayuno: 33 segundos, hecho con este kit</h2>
+  <div class="filme"><video src="../assets/exemplo.mp4" poster="../assets/exemplo-capa.jpg" controls playsinline preload="none"></video>
+  <div><p class="frase">Teo le deja a su compañera de casa un café con una nota todos los días. El día 1 ella ni toca la taza. El día 5 responde "sin azúcar, por favor". El día 20 él se queda dormido. El día 21 despierta con el café en la cama.</p>
+  <p class="mut" style="margin-top:14px">Es el giro: el mismo gesto del principio vuelve del otro lado. La voz es la de Nei, generada en el computador. En tu episodio, puedes grabar la tuya.</p></div></div></div></section>
+<section id="quem"><div class="wrap"><p class="kicker">Para quién</p><h2>Es para ti si…</h2><div class="publicos">
+  <article class="pub"><img src="../assets/quem-criador.jpg" alt="Creadora de contenido sonríe a un muñeco 3D en la pantalla del portátil" loading="lazy" width="760" height="507"><h3>Creas contenido</h3><p>Quieres una serie con personajes que vuelven cada semana, y quieres cambiar una escena sin rehacer el video.</p><p class="usa">Usas: <b>el prompt y el episodio modelo</b></p></article>
+  <article class="pub"><img src="../assets/quem-professor.jpg" alt="Profesor muestra a la clase un corto 3D con dos muñecos en la tele del salón" loading="lazy" width="760" height="507"><h3>Enseñas</h3><p>Quieres contar un hábito, una regla o un valor en 30 segundos, con una historia que los alumnos recuerdan.</p><p class="usa">Usas: <b>la estructura con hitos (DÍA 1, DÍA 5…)</b></p></article>
+  <article class="pub"><img src="../assets/quem-negocio.jpg" alt="Dueña de una cafetería muestra en el celular un muñeco 3D sosteniendo una taza" loading="lazy" width="760" height="507"><h3>Tienes un negocio</h3><p>Quieres mascotas propias para las redes, con los colores de la marca, que salgan iguales en cada publicación.</p><p class="usa">Usas: <b>la ficha de cada muñeco</b></p></article>
+</div></div></section>
+<section id="passos"><div class="wrap"><figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="De la frase al corto en seis etapas" loading="lazy" width="1400" height="788"></figure><hr class="risco">
+  <p class="kicker">Cómo funciona</p><h2>De la frase al corto, en 6 pasos</h2><div class="passos">
+  <article class="passo"><header><span class="n">1</span><h3>Escribe la idea</h3></header><div class="quem"><span class="tag ">Tú</span><p>Una frase: un hábito de alguien que cambia en un día.</p></div><div class="quem"><span class="tag ia">La IA</span><p>La convierte en diálogos y en una lista de escenas, con lo que aparece en cada una.</p></div><p class="porque"><span>Por qué</span>Corregir texto es rápido. Corregir un video terminado da trabajo.</p></article>
+  <article class="passo"><header><span class="n">2</span><h3>Aprueba el texto</h3></header><div class="quem"><span class="tag ">Tú</span><p>Lees los mensajes en voz alta y dices "aprobado" solo cuando te gusten.</p></div><p class="porque"><span>Por qué</span>No se graba ni se dibuja nada antes de eso.</p></article>
+  <article class="passo"><header><span class="n">3</span><h3>La voz entra primero</h3></header><div class="quem"><span class="tag ">Tú</span><p>Grabas los diálogos en el celular, o usas una voz en el computador.</p></div><div class="quem"><span class="tag vigia">El programa</span><p>Marca el instante de cada palabra.</p></div><p class="porque"><span>Por qué</span>Las escenas esperan a la palabra. Si la voz cambia, el corte la sigue.</p></article>
+  <article class="passo"><header><span class="n">4</span><h3>Revisa la hoja de cuadros</h3></header><div class="quem"><span class="tag vigia">El programa</span><p>Saca tres fotos de cada escena y las junta en una hoja.</p></div><div class="quem"><span class="tag ">Tú</span><p>Señalas lo que está mal: muñeco cortado, globo encima de la cara.</p></div><p class="porque"><span>Por qué</span>Es más fácil encontrar el error en una hoja que viendo el video.</p></article>
+  <article class="passo"><header><span class="n">5</span><h3>Dibuja y pon el sonido</h3></header><div class="quem"><span class="tag vigia">El programa</span><p>Dibuja 30 cuadros por segundo, junta la voz, la música y los efectos, y hace el subtítulo.</p></div><p class="porque"><span>Por qué</span>Sale el video vertical para Reels, Shorts y TikTok.</p></article>
+  <article class="passo"><header><span class="n">6</span><h3>Pasa la prueba</h3></header><div class="quem"><span class="tag vigia">El programa</span><p>Comprueba que cada mensaje se queda en pantalla el tiempo de leerlo y que nada tapa el sello.</p></div><div class="quem"><span class="tag ia">La IA</span><p>Una conversación nueva, que no hizo el video, pone nota y lista los defectos.</p></div><p class="porque"><span>Por qué</span>Quien lo hizo no ve su propio error.</p></article>
+</div></div></section>
+<section id="partes"><div class="wrap"><p class="kicker">Las 4 ideas del kit</p><h2>Lo que hace funcionar un corto así</h2><p class="sub">Ninguna depende de la historia del café: si cambias la idea, el kit sigue siendo el mismo.</p><div class="jeitos-l">
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-virada.mp4" poster="../assets/parte-virada.jpg" muted loop playsinline data-auto preload="none" aria-label="Teo despierta y encuentra el café y la nota en la mesita de noche"></video></figure></div><div class="jl-txt"><p class="num">Idea 1</p><h3>La historia tiene un giro</h3><p class="bom">Para que el final se quede en la cabeza.</p><p>El objeto que mostró el hábito vuelve al final del otro lado. Él servía el café; el día 21, el café es para él. Entre el principio y el giro, tres o cuatro hitos, y cada uno cambia la situación.</p><p class="analogia"><b>Como en el día a día:</b> el chiste que solo tiene gracia porque la primera frase lo preparó.</p></div></article>
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-turma.mp4" poster="../assets/parte-turma.jpg" muted loop playsinline data-auto preload="none" aria-label="Teo y Lia en el sofá, en un episodio nuevo"></video></figure></div><div class="jl-txt"><p class="num">Idea 2</p><h3>La pandilla se queda, el episodio cambia</h3><p class="bom">Para que el público reconozca a los personajes.</p><p>Muñecos, cuartos, cámaras y gráficos quedan guardados en el kit. El episodio es un solo archivo con la lista de escenas. En el segundo episodio, Teo intenta cocinar, y sigue siendo Teo.</p><p class="analogia"><b>Como en el día a día:</b> el elenco de una telenovela: cambia el capítulo, los actores son los mismos.</p></div></article>
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-palavra.mp4" poster="../assets/parte-palavra.jpg" muted loop playsinline data-auto preload="none" aria-label="El globo del mensaje aparece cuando la voz dice respondió"></video></figure></div><div class="jl-txt"><p class="num">Idea 3</p><h3>Cada escena espera a la palabra</h3><p class="bom">Para que la imagen y la voz vayan juntas.</p><p>La escena no dice "a los 9 segundos". Dice "cuando la voz diga respondió". Si regrabas la voz más despacio, las escenas la siguen solas.</p><p class="analogia"><b>Como en el día a día:</b> el músico entra cuando el cantante llega al estribillo, no cuando lo marca el reloj.</p></div></article>
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><img src="../assets/parte-luz.jpg" alt="La misma pandilla con luz de mañana, de noche, de tarde y de cariño" loading="lazy" width="720" height="1280"></figure></div><div class="jl-txt"><p class="num">Idea 4</p><h3>La luz cuenta lo que sienten</h3><p class="bom">Para que la emoción aparezca sin que nadie la explique.</p><p>La mañana es crema cálido. La noche es azul marino, la hora de quedarse dormido. En el giro, la luz se vuelve rosa. La cara también ayuda: ceja, mirada, boca y mejilla sonrojada cambian con la escena.</p><p class="analogia"><b>Como en el día a día:</b> la luz tenue del restaurante en una cena especial.</p></div></article>
+</div><div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>Kit por código</th><th>Generador de video con IA</th></tr></thead><tbody>
+  <tr><th>Personaje en el episodio 20</th><td>igual al del episodio 1</td><td>suele cambiar de cara y de ropa</td></tr><tr><th>Corregir una escena</th><td>cambias una línea y dibuja de nuevo</td><td>pide otro clip</td></tr><tr><th>Costo por video</th><td>nada más allá de la suscripción de la IA</td><td>créditos por segundo de video</td></tr><tr><th>Estilo</th><td>muñecos de juguete</td><td>puede parecer filmado</td></tr></tbody></table></div></div></section>
+<section id="importantes"><div class="wrap"><p class="kicker">Cuestiones importantes</p><h2>Dos dudas antes de empezar</h2>
+  <div class="questao"><h3 class="q-tit"><span>1</span>¿Y si el mensaje pasa demasiado rápido para leerlo?</h3><p class="sub">Pasó en el ejemplo. La nota "Hoy invito yo." se quedaba 1,45 segundos en pantalla.</p><figure class="clip alto"><img src="../assets/questao-leitura.jpg" alt="La nota Hoy invito yo junto al despertador que marca las 7:00" loading="lazy" width="540" height="960"></figure>
+  <div class="duas"><div class="bloco"><h3>Cómo se encontró</h3><p>La prueba del kit mide cada mensaje: 0,8 segundos más un poco por letra. Aquel pedía 2,18 segundos y reprobó.</p></div><div class="bloco"><h3>Qué cambió</h3><p>El mensaje pasó a continuar en la escena siguiente, y la prueba aprobó. La misma prueba corre en tu episodio.</p></div></div></div>
+  <div class="questao"><h3 class="q-tit"><span>2</span>¿El Teo del episodio 2 es de verdad el mismo?</h3><p class="sub">Sí. El episodio modelo no dibuja a Teo de nuevo: usa la misma ficha del ejemplo.</p><figure class="largo m"><img src="../assets/questao-mesmo.jpg" alt="Teo en el episodio del café y en el episodio de la cocina, con la misma cara y la misma ropa" loading="lazy" width="1000" height="500"></figure><div class="duas"><div class="bloco"><h3>La ficha</h3><p>Cada muñeco tiene pelo, color de camiseta, de pantalón y de piel escritos una sola vez. Si cambias la ficha, cambia en todos los episodios.</p></div><div class="bloco"><h3>Lo que tú cambias</h3><p>La idea, los diálogos y las escenas. Los muñecos, los cuartos, el subtítulo, el sonido y la prueba ya vienen listos.</p></div></div></div></div></section>
+<section id="precisa"><div class="wrap"><p class="kicker">Antes de instalar</p><h2>Lo que necesitas y lo que no promete</h2><div class="duas">
+  <div class="bloco"><h3>Necesitas</h3><ul class="lista sim"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Un computador</strong><span>Lo probamos en Linux con tarjeta de video NVIDIA. Sin tarjeta funciona, más despacio. Windows y Mac no se probaron. La IA te va a pedir instalar programas gratuitos: Node, Python con numpy, FFmpeg y Playwright, que trae el navegador Chromium.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Claude Code o Codex</strong><span>Son IAs que modifican archivos en tu computador, pidiendo permiso.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Una voz</strong><span>La tuya, grabada en el celular, sirve: el kit convierte el archivo. Se puede ensayar sin voz.</span></div></li></ul></div>
+  <div class="bloco"><h3>El kit no promete</h3><ul class="lista"><li><div><strong>Video con un clic</strong><span>Tú apruebas el texto y revisas la hoja de cuadros.</span></div></li><li><div><strong>Boca sincronizada con el habla</strong><span>La historia es narrada. La boca muestra la emoción, no las sílabas.</span></div></li><li><div><strong>Cualquier escenario</strong><span>Vienen dormitorio, cocina y sala. Otro cuarto lo arma la IA, con más trabajo.</span></div></li></ul></div></div></div></section>
+<section id="comecar"><div class="wrap"><div class="col"><p class="kicker">En la práctica</p><h2>Para empezar, pega este pedido en tu IA</h2>
+  <ol class="tres"><li><p>Abre <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> en una carpeta nueva y vacía.</p></li><li><p>Cambia la historia y pega el pedido.</p></li><li><p>Aprueba el texto, revisa la hoja de cuadros y di que sí solo cuando te guste.</p></li></ol>
+  <div class="pedido"><div class="pedido-barra"><p>Después de pegar, cambia [TU HISTORIA] por la tuya.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copiar el pedido</span></button></div>
+<pre id="pedidoTxt">Descarga el repositorio https://github.com/inematds/turma-3d y lee README.md, PROMPT.md, PLAYBOOK.md y CLAUDE.md. Quiero un episodio nuevo con la pandilla de muñecos. HISTORIA: [TU HISTORIA: un hábito de alguien que cambia en un día]. Antes de tocar cualquier cosa, comprueba si mi computador tiene lo necesario y dime en lenguaje simple qué falta. Sigue el PROMPT.md: muéstrame primero solo los diálogos y la lista de escenas. Voz y video solo después de mi "aprobado". Muéstrame la hoja de cuadros antes del video completo.</pre></div><span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3"><div class="bloco"><h3>¿Quieres el prompt completo?</h3><p class="mut">Está en el <a href="https://github.com/inematds/turma-3d/blob/main/PROMPT.md" target="_blank" rel="noopener">PROMPT.md</a> (en portugués): la estructura de 30 segundos, el visual, los gráficos y los portones de aprobación, listo para pegar.</p></div><div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">En el repositorio: <a href="https://github.com/inematds/turma-3d" target="_blank" rel="noopener">github.com/inematds/turma-3d</a></p></div><div class="bloco"><h3>¿Es técnico?</h3><p class="mut">La instalación está en el <a href="https://github.com/inematds/turma-3d/blob/main/README.es.md#instalación-técnica" target="_blank" rel="noopener">README</a> (en portugués). Para construirlo desde cero, sigue el <a href="https://github.com/inematds/turma-3d/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (en portugués).</p></div></div></div></div></section>
+<section id="video"><div class="wrap"><p class="kicker">Videos</p><h2>El video explicativo viene en camino</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">Está en producción. Mientras tanto, <a href="#filme">mira el episodio de ejemplo</a>.</p></div></section>
+<section id="prova"><div class="wrap"><p class="kicker">Medido</p><h2>Medido el 03/12/2026, en nuestro computador</h2><div class="numeros">
+  <div class="numero"><b>28 s</b><span>para dibujar los 1.008 cuadros del ejemplo de 33 segundos, con tarjeta NVIDIA GB10, de un computador propio para IA.</span></div><div class="numero"><b>7 de 7</b><span>cuadros salieron idénticos cuando los pedimos de nuevo, en otro orden.</span></div><div class="numero"><b>4 de 4</b><span>pruebas aprobadas en los dos episodios: kit sin historia dentro, diálogos y tiempos, cuadro repetible, lectura y área segura.</span></div><div class="numero"><b>9 de 9</b><span>diálogos de la voz comprobados por transcripción antes del video.</span></div></div>
+  <p class="sub">El video pasó por cuatro revisiones de alguien que no lo hizo. La primera reprobó (nota 7: un ojo saliendo de la cabeza de perfil y un emoji encima del sello). Las siguientes aprobaron, y la última dio nota 8.</p></div></section>
+<section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Preguntas</p><h2>Preguntas antes de empezar</h2><div class="faq">
+  <details><summary>¿Necesito programar?</summary><p>No necesitas escribir código: lo escribe la IA. Tú apruebas el texto, miras la hoja de cuadros y pides correcciones.</p></details>
+  <details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. La IA entra por la suscripción que ya tengas. No hay crédito por video.</p></details>
+  <details><summary>¿Puedo crear mis propios muñecos?</summary><p>Sí. Cada muñeco es una ficha con pelo (tupé, bob, moño o rizado) y los colores de la ropa y de la piel. Pídele a la IA una ficha nueva.</p></details>
+  <details><summary>¿Puedo usarlo en mi canal?</summary><p>El código tiene licencia MIT, que permite usarlo y cambiarlo. Cambia el logo de INEMA por el tuyo en la tarjeta final.</p></details>
+  <details><summary>¿Hace video horizontal?</summary><p>Hoy el kit sale vertical, 1080 por 1920, para Reels, Shorts y TikTok. El horizontal no se hizo.</p></details></div></div></div></section>
+<section class="fecho"><div class="wrap"><h2>¿Qué historia con giro contarías en 30 segundos?</h2><p>Ven a contarla y a ver otros kits gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p><div class="cta"><a class="btn" href="#comecar">Ir al pedido</a></div></div></section>
+</main>
+<footer><div class="wrap"><nav aria-label="Pie de página"><span>Turma 3D · kit de INEMA</span><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><a href="https://github.com/inematds/turma-3d" target="_blank" rel="noopener">GitHub</a></nav><button class="tema" id="tema" type="button">Tema claro</button></div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='turma-3d-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  var tp=document.getElementById('copiarTopo'); if(tp) tp.addEventListener('click',function(){ bt.click(); });   /* copia e desce até o pedido */
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* clipes: tocam só quando aparecem; com movimento reduzido ficam parados e ganham controles */
+(function(){var vs=[].slice.call(document.querySelectorAll('video[data-auto]'));
+if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
+</script>
+</body>
+</html>
