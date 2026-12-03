@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turma 3D: one sentence becomes a 3D short with the same characters</title>
-<meta name="description" content="Free INEMA kit: you write one sentence, the AI builds the shots, and out comes a 30-second vertical 3D short, always with the same cast of characters. No paid video generator.">
+<meta name="description" content="Free INEMA kit: you write one sentence, the AI sets up the shots, and out comes a 30-second vertical 3D short, always with the same cast of characters. No paid video generator.">
 <meta property="og:title" content="Turma 3D: one sentence becomes a 3D short with the same characters">
-<meta property="og:description" content="Free INEMA kit: you write one sentence, the AI builds the shots, and out comes a 30-second vertical 3D short, always with the same cast of characters. No paid video generator.">
+<meta property="og:description" content="Free INEMA kit: you write one sentence, the AI sets up the shots, and out comes a 30-second vertical 3D short, always with the same cast of characters. No paid video generator.">
 <meta property="og:image" content="https://inematds.github.io/turma-3d/guia/assets/banner-en.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/turma-3d/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/turma-3d/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/turma-3d/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,8 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --fill:#FACC15; --tinta:#1a1206;      /* yellow as fill + text on top of it */
+    --amb-t:#FACC15;                      /* yellow as text: dark theme only */
     --link:#FACC15; --foco:#FACC15;
     --dica:#16161e; --dica-b:#FACC15;
     --sky:#38bdf8; --pro:#cbd5e1;
@@ -45,7 +45,7 @@
   .col{max-width:760px}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* barra do topo: só a marca e o idioma */
+  /* top bar: just the brand and the language */
   .topo{border-bottom:1px solid var(--line)}
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
@@ -55,7 +55,7 @@
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
 
-  /* TOPO: o teste dos 5 segundos acontece aqui */
+  /* TOP: the 5-second test happens here */
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
@@ -75,7 +75,7 @@
   .fatos li{display:flex;gap:10px;align-items:flex-start}
   .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
 
-  /* caixa de imagem que ainda não existe */
+  /* box for an image that doesn't exist yet */
   .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
   .ph svg{width:26px;height:26px}
   .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
@@ -87,12 +87,12 @@
   .antesdepois .lado span{font-size:.9rem;max-width:none}
   .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
 
-  /* seções */
+  /* sections */
   section{padding:68px 0;border-top:1px solid var(--line)}
   h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
   .sub{color:var(--mut);margin-top:12px;max-width:38em}
 
-  /* passos: todos com a mesma forma */
+  /* steps: all with the same shape */
   .passos{margin-top:34px;display:grid;gap:16px}
   .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
   .passo > *{min-width:0}
@@ -101,19 +101,19 @@
   .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
   .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
   .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
-  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
-  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* the kit's program */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* the AI: another piece, another color */
   .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
   .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
   .ph-passo{aspect-ratio:4/3}
   .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
   .dica b{font-family:Sora,sans-serif;font-weight:600}
 
-  /* vídeos: dois curtos, em pé */
+  /* videos: two shorts, vertical */
   .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
   .ph-short{aspect-ratio:9/16;padding:14px}
 
-  /* precisa / não faz */
+  /* what you need / what it doesn't do */
   .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
   .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
   .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
@@ -125,7 +125,7 @@
   .lista strong{font-weight:600;display:block}
   .lista span{color:var(--mut);font-size:.97rem}
 
-  /* começar */
+  /* getting started */
   .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
   .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
   .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
@@ -137,7 +137,7 @@
   .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
   .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
 
-  /* perguntas */
+  /* questions */
   .faq{margin-top:26px;border-top:1px solid var(--line)}
   .faq details{border-bottom:1px solid var(--line)}
   .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
@@ -146,7 +146,7 @@
   .faq details[open] summary::after{content:"\2212"}
   .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
 
-  /* fecho */
+  /* closing */
   .fecho{text-align:center}
   .fecho h2{max-width:20em;margin:0 auto}
   .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
@@ -182,14 +182,14 @@
     .ph-short{padding:10px}
     .pedido-barra .btn{width:100%}
   }
-  /* ===== v2 completo: o que voltou ===== */
+  /* ===== v2 complete: what came back ===== */
   :root{--azul:#3B9EFF}
   body.light{--azul:#0b63c4}
   .topo .wrap{flex-wrap:wrap}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut);font-weight:600}
   .menu a:hover{color:var(--txt)}
-  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  /* strong name: big blue VIGIA (banner rule V11) + the kit's name */
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
@@ -198,19 +198,19 @@
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
   .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-  /* públicos */
+  /* audiences */
   .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
   .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
   .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
   .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
   .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
   .pub .usa b{color:var(--amb-t)}
-  /* passos sem imagem: uma coluna */
+  /* steps without image: one column */
   .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .passo{grid-template-columns:1fr;display:block}
   .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
   .analogia b{font-family:Sora,sans-serif;font-weight:600}
-  /* três jeitos */
+  /* three ways */
   .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
   .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
   .jeito:first-child{border-color:var(--fill)}
@@ -226,20 +226,20 @@
   .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
   .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
   .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
-  /* silêncio / bilhete */
+  /* silence / note */
   .bloco p + p{margin-top:12px}
   .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
   .mut{color:var(--mut);font-size:.97rem}
   .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
   .bloco .lista{margin:8px 0 12px}
-  /* vídeos */
+  /* videos */
   .videos{grid-template-columns:repeat(2,minmax(0,260px))}
   .short{margin:0}
   .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
   .short img{width:100%;height:100%;object-fit:cover;display:block}
   .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
   .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
-  /* prova */
+  /* proof */
   .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
   .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
   .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
@@ -256,7 +256,7 @@
     .videos{grid-template-columns:1fr 1fr}
   }
   .largo.m{max-width:760px}
-  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  /* top: the right-hand image fills the text height, no floating */
   .hero .wrap{align-items:stretch}
   .hero-img{display:flex}
   .hero-img img{width:100%;height:100%;object-fit:cover}
@@ -278,7 +278,7 @@
   body.light .ping{fill:#854d0e}
   .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
-  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: two images on the right at the top (banner beside the title, hero beside the button) */
   :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
   body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
@@ -288,7 +288,7 @@
   .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
   .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
   .h-bot .lead{margin-top:0}
-  /* fluxo do vigia ao lado dos 4 passos */
+  /* watcher flow beside the 4 steps */
   .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
   .fluxo-diag{position:sticky;top:16px}
   .fluxo .passos{margin-top:0;grid-template-columns:1fr}
@@ -319,7 +319,7 @@
   @media (max-width:900px){
     .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
   }
-  /* v2.4: respiro */
+  /* v2.4: breathing room */
   .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
   .largo.topo-sec{margin:0}
   #jeitos .jeitos{gap:24px;margin-top:32px}
@@ -374,75 +374,75 @@
 </div></div>
 <header class="hero" id="top"><div class="wrap">
   <div class="h-top"><h1><span class="marcao"><span class="vigia">Turma 3D</span> <span class="esp">free kit</span></span><span class="vh">: </span><span class="manchete"><span class="l">One sentence becomes a 3D short.</span> <span class="l">The cast is always the same.</span> <span class="l"><em>No paid generator.</em></span></span></h1>
-  <p class="lead">You want to post short animated stories with characters your audience recognizes. With this kit, you write the idea in one sentence, the AI writes the lines and the scenes, you approve them, and the computer draws a vertical 3D short of about 30 seconds, with the same characters every time.</p></div>
+  <p class="lead">You want to post short animated stories with characters your audience recognizes. With this kit, you write the idea in one sentence, the AI writes the lines and the scenes, you approve them, and the computer draws a vertical 3D short of about 30 seconds, with the same characters as always.</p></div>
   <figure class="f2"><img src="../assets/banner-en.jpg" alt="Turma 3D: one sentence becomes an animated short" width="1400" height="788"></figure>
-  <div class="h-bot"><div class="cta"><a class="btn" id="copiarTopo" href="#comecar">Copy the request and start</a><a class="btn ghost" href="#filme">Watch the example episode</a></div>
-  <ul class="fatos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. You paste one request and the AI writes the episode.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You need a computer and a Claude or Codex subscription.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: the 33-second example was drawn in under 30 seconds, with an NVIDIA graphics card.</span></li></ul></div>
-  <figure class="f1"><img src="../assets/hero.jpg" alt="Three scenes from the example episode: Teo serves the coffee, the alarm clock shows 9:40, Teo gets coffee in bed" width="1350" height="800"></figure>
+  <div class="h-bot"><div class="cta"><a class="btn" id="copiarTopo" href="#comecar">Copy the prompt and start</a><a class="btn ghost" href="#filme">See the example episode</a></div>
+  <ul class="fatos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. You paste one prompt and the AI writes the episode.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You need a computer and a Claude or Codex subscription.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: the computer took less than 30 seconds to render the 33-second example video.</span></li></ul></div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Three scenes from the example episode: Teo serves the coffee, the alarm clock reads 9:40, Teo gets coffee in bed" width="1350" height="800"></figure>
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col"><p class="kicker">In one sentence</p>
-  <p class="frase"><strong>You want a series of animated shorts with fixed characters, without paying for a video generator and without the character changing faces in every scene.</strong> This kit brings the 3D cast of characters, three furnished rooms (bedroom, kitchen and living room), the social media graphics, and the prompt that turns your idea into an episode.</p>
-  <ul class="tres-j"><li><b>The cast</b>: toy-like characters with eyes, eyebrows, a mouth and arms that move.</li><li><b>The episode</b>: a single file, with the scenes tied to the words of the dialogue.</li><li><b>The prompt</b>: the AI writes the text first and only draws after your "approved".</li></ul>
-  <p class="mut" style="margin-top:14px">No AI video generator is used in the film: everything is drawn by code on your computer.</p></div></div></section>
+  <p class="frase"><strong>You want a series of animated shorts with fixed characters, without paying for a video generator and without the character changing face from scene to scene.</strong> This kit brings the 3D cast of characters, three furnished rooms (bedroom, kitchen and living room), the social media graphics, and the prompt that turns your idea into an episode.</p>
+  <ul class="tres-j"><li><b>The cast</b>: toy-like characters with eyes, eyebrows, mouth and arms that move.</li><li><b>The episode</b>: a single file, with the scenes tied to the words of the speech.</li><li><b>The prompt</b>: the AI writes the text first and only starts drawing after your "approved".</li></ul>
+  <p class="mut" style="margin-top:14px">No AI video generator goes into the film: everything is drawn by code on your computer.</p></div></div></section>
 <section id="filme"><div class="wrap"><p class="kicker">The example</p><h2>The morning coffee: 33 seconds, made with this kit</h2>
   <div class="filme"><video src="../assets/exemplo.mp4" poster="../assets/exemplo-capa.jpg" controls playsinline preload="none"></video>
-  <div><p class="frase">Teo leaves a coffee with a note for his roommate every day. On day 1 she doesn't even touch the cup. On day 5 she answers "no sugar, please". On day 20 he oversleeps. On day 21 he wakes up with coffee in bed.</p>
-  <p class="mut" style="margin-top:14px">That's the twist: the same gesture from the start comes back from the other side. The voice is Nei's, generated on the computer. In your episode, you can record your own.</p></div></div></div></section>
-<section id="quem"><div class="wrap"><p class="kicker">Who it's for</p><h2>This is for you if…</h2><div class="publicos">
-  <article class="pub"><img src="../assets/quem-criador.jpg" alt="A content creator smiles at a 3D character on a laptop screen" loading="lazy" width="760" height="507"><h3>You create content</h3><p>You want a series with characters that come back every week, and you want to swap a scene without redoing the whole video.</p><p class="usa">Uses: <b>the prompt and the model episode</b></p></article>
-  <article class="pub"><img src="../assets/quem-professor.jpg" alt="A teacher shows the class a 3D short with two characters on the classroom TV" loading="lazy" width="760" height="507"><h3>You teach</h3><p>You want to tell a habit, a rule or a value in 30 seconds, with a story your students remember.</p><p class="usa">Uses: <b>the structure with milestones (DAY 1, DAY 5…)</b></p></article>
-  <article class="pub"><img src="../assets/quem-negocio.jpg" alt="A coffee shop owner shows a 3D character holding a cup on her phone" loading="lazy" width="760" height="507"><h3>You run a business</h3><p>You want your own mascots for social media, in your brand colors, looking the same in every post.</p><p class="usa">Uses: <b>the sheet for each character</b></p></article>
+  <div><p class="frase">Teo leaves a coffee with a note for his roommate every day. On day 1 she doesn't even touch the cup. On day 5 she replies "no sugar, please". On day 20 he oversleeps. On day 21 he wakes up with coffee in bed.</p>
+  <p class="mut" style="margin-top:14px">That's the twist: the same gesture from the beginning comes back from the other side. The voice is Nei's, generated on the computer. In your episode, you can record your own.</p></div></div></div></section>
+<section id="quem"><div class="wrap"><p class="kicker">Who it's for</p><h2>It's for you if…</h2><div class="publicos">
+  <article class="pub"><img src="../assets/quem-criador.jpg" alt="Content creator smiles at a 3D character on her laptop screen" loading="lazy" width="760" height="507"><h3>You create content</h3><p>You want a series with characters that come back every week, and you want to swap a scene without redoing the video.</p><p class="usa">Uses: <b>the prompt and the model episode</b></p></article>
+  <article class="pub"><img src="../assets/quem-professor.jpg" alt="Teacher shows the class a 3D short with two characters on the classroom TV" loading="lazy" width="760" height="507"><h3>You teach</h3><p>You want to tell a habit, a rule or a value in 30 seconds, with a story students remember.</p><p class="usa">Uses: <b>the structure with milestones (DAY 1, DAY 5…)</b></p></article>
+  <article class="pub"><img src="../assets/quem-negocio.jpg" alt="Coffee shop owner shows on her phone a 3D character holding a cup" loading="lazy" width="760" height="507"><h3>You run a business</h3><p>You want your own mascots for social media, in your brand colors, looking the same in every post.</p><p class="usa">Uses: <b>each character's sheet</b></p></article>
 </div></div></section>
-<section id="passos"><div class="wrap"><figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="From the sentence to the short in six steps" loading="lazy" width="1400" height="788"></figure><hr class="risco">
-  <p class="kicker">How it works</p><h2>From the sentence to the short, in 6 steps</h2><div class="passos">
-  <article class="passo"><header><span class="n">1</span><h3>Write the idea</h3></header><div class="quem"><span class="tag ">You</span><p>One sentence: a habit of someone that changes in one day.</p></div><div class="quem"><span class="tag ia">The AI</span><p>Turns it into lines and a list of scenes, with what shows up in each one.</p></div><p class="porque"><span>Why</span>Fixing text is quick. Fixing a finished video is hard work.</p></article>
+<section id="passos"><div class="wrap"><figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="From sentence to short in six steps" loading="lazy" width="1400" height="788"></figure><hr class="risco">
+  <p class="kicker">How it works</p><h2>From sentence to short, in 6 steps</h2><div class="passos">
+  <article class="passo"><header><span class="n">1</span><h3>Write the idea</h3></header><div class="quem"><span class="tag ">You</span><p>One sentence: a habit of someone's that changes in one day.</p></div><div class="quem"><span class="tag ia">The AI</span><p>Turns it into lines and a list of scenes, with what shows up in each one.</p></div><p class="porque"><span>Why</span>Fixing text is quick. Fixing a finished video is work.</p></article>
   <article class="passo"><header><span class="n">2</span><h3>Approve the text</h3></header><div class="quem"><span class="tag ">You</span><p>Read the messages out loud and say "approved" only when you like them.</p></div><p class="porque"><span>Why</span>Nothing is recorded or drawn before that.</p></article>
   <article class="passo"><header><span class="n">3</span><h3>The voice comes first</h3></header><div class="quem"><span class="tag ">You</span><p>Record the lines on your phone, or use a voice on the computer.</p></div><div class="quem"><span class="tag vigia">The program</span><p>Marks the moment of each word.</p></div><p class="porque"><span>Why</span>The scenes wait for the word. If the voice changes, the cut follows.</p></article>
-  <article class="passo"><header><span class="n">4</span><h3>Check the contact sheet</h3></header><div class="quem"><span class="tag vigia">The program</span><p>Takes three photos of each scene and puts them on one sheet.</p></div><div class="quem"><span class="tag ">You</span><p>Point out what is wrong: a character cut off, a bubble over a face.</p></div><p class="porque"><span>Why</span>It's easier to spot a mistake on a sheet than while watching.</p></article>
-  <article class="passo"><header><span class="n">5</span><h3>Draw it and add sound</h3></header><div class="quem"><span class="tag vigia">The program</span><p>Draws 30 frames per second, adds the voice, the music and the effects, and makes the captions.</p></div><p class="porque"><span>Why</span>You get a vertical video for Reels, Shorts and TikTok.</p></article>
-  <article class="passo"><header><span class="n">6</span><h3>Pass the test</h3></header><div class="quem"><span class="tag vigia">The program</span><p>Checks that each message stays on screen long enough to read and that nothing covers the badge.</p></div><div class="quem"><span class="tag ia">The AI</span><p>A new conversation, one that didn't make the video, gives a score and lists the flaws.</p></div><p class="porque"><span>Why</span>Whoever made it can't see their own mistake.</p></article>
+  <article class="passo"><header><span class="n">4</span><h3>Check the contact sheet</h3></header><div class="quem"><span class="tag vigia">The program</span><p>Takes three snapshots of each scene and puts them on one sheet.</p></div><div class="quem"><span class="tag ">You</span><p>Point out what's wrong: a character cut off, a bubble over a face.</p></div><p class="porque"><span>Why</span>It's easier to spot the error on a sheet than while watching.</p></article>
+  <article class="passo"><header><span class="n">5</span><h3>Render and add sound</h3></header><div class="quem"><span class="tag vigia">The program</span><p>Draws 30 frames per second, adds the voice, the soundtrack and the effects, and makes the captions.</p></div><p class="porque"><span>Why</span>Out comes the vertical video for Reels, Shorts and TikTok.</p></article>
+  <article class="passo"><header><span class="n">6</span><h3>Pass the test</h3></header><div class="quem"><span class="tag vigia">The program</span><p>Checks that each message stays on screen long enough to read and that nothing covers the badge.</p></div><div class="quem"><span class="tag ia">The AI</span><p>A fresh conversation, one that didn't make the video, gives a grade and lists the flaws.</p></div><p class="porque"><span>Why</span>Whoever made it can't see their own mistake.</p></article>
 </div></div></section>
-<section id="partes"><div class="wrap"><p class="kicker">The 4 ideas of the kit</p><h2>What makes a short like this work</h2><p class="sub">None of them depend on the coffee story: change the idea and the kit stays the same.</p><div class="jeitos-l">
-  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-virada.mp4" poster="../assets/parte-virada.jpg" muted loop playsinline data-auto preload="none" aria-label="Teo wakes up and finds the coffee and the note on the nightstand"></video></figure></div><div class="jl-txt"><p class="num">Idea 1</p><h3>The story has a twist</h3><p class="bom">So the ending sticks in your head.</p><p>The object that showed the habit comes back at the end from the other side. He used to serve the coffee; on day 21, the coffee is for him. Between the start and the twist, three or four milestones, and each one changes the situation.</p><p class="analogia"><b>Like in everyday life:</b> a joke that is only funny because the first sentence set it up.</p></div></article>
-  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-turma.mp4" poster="../assets/parte-turma.jpg" muted loop playsinline data-auto preload="none" aria-label="Teo and Lia on the sofa, in a new episode"></video></figure></div><div class="jl-txt"><p class="num">Idea 2</p><h3>The cast stays, the episode changes</h3><p class="bom">So the audience recognizes the characters.</p><p>Characters, rooms, cameras and graphics are kept in the kit. The episode is a single file with the list of scenes. In the second episode, Teo tries to cook, and he is still Teo.</p><p class="analogia"><b>Like in everyday life:</b> the cast of a soap opera: the chapter changes, the actors stay the same.</p></div></article>
-  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-palavra.mp4" poster="../assets/parte-palavra.jpg" muted loop playsinline data-auto preload="none" aria-label="The message bubble appears when the voice says answered"></video></figure></div><div class="jl-txt"><p class="num">Idea 3</p><h3>Each scene waits for the word</h3><p class="bom">So the image and the voice move together.</p><p>The scene doesn't say "at 9 seconds". It says "when the voice says answered". If you record the voice again, slower, the scenes follow on their own.</p><p class="analogia"><b>Like in everyday life:</b> the musician comes in when the singer reaches the chorus, not when the clock says so.</p></div></article>
-  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><img src="../assets/parte-luz.jpg" alt="The same cast in morning light, night light, afternoon light and warm, affectionate light" loading="lazy" width="720" height="1280"></figure></div><div class="jl-txt"><p class="num">Idea 4</p><h3>The light tells how they feel</h3><p class="bom">So the emotion shows without anyone explaining it.</p><p>Morning is warm cream. Night is navy blue, the time for oversleeping. At the twist, the light turns pink. The face helps too: eyebrows, eyes, mouth and blushing cheeks change with the scene.</p><p class="analogia"><b>Like in everyday life:</b> the dim light of a restaurant at a special dinner.</p></div></article>
-</div><div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>Kit by code</th><th>AI video generator</th></tr></thead><tbody>
-  <tr><th>Character in episode 20</th><td>the same as in episode 1</td><td>often changes face and clothes</td></tr><tr><th>Fixing a scene</th><td>change one line and draw again</td><td>ask for another clip</td></tr><tr><th>Cost per video</th><td>nothing beyond the AI subscription</td><td>credits per second of video</td></tr><tr><th>Style</th><td>toy-like characters</td><td>can look filmed</td></tr></tbody></table></div></div></section>
-<section id="importantes"><div class="wrap"><p class="kicker">Key questions</p><h2>Two questions before you start</h2>
-  <div class="questao"><h3 class="q-tit"><span>1</span>What if the message goes by too fast to read?</h3><p class="sub">It happened in the example. The note "Hoje é por minha conta." (Today it's on me.) stayed on screen for 1.45 seconds.</p><figure class="clip alto"><img src="../assets/questao-leitura.jpg" alt="The note Hoje é por minha conta next to the alarm clock showing 7:00" loading="lazy" width="540" height="960"></figure>
-  <div class="duas"><div class="bloco"><h3>How it was found</h3><p>The kit's test measures each message: 0.8 seconds plus a little for each letter. That one needed 2.18 seconds and failed.</p></div><div class="bloco"><h3>What changed</h3><p>The message now continues into the next scene, and the test passed. The same test runs on your episode.</p></div></div></div>
-  <div class="questao"><h3 class="q-tit"><span>2</span>Is Teo in episode 2 really the same Teo?</h3><p class="sub">Yes. The model episode doesn't draw Teo again: it uses the same sheet as the example.</p><figure class="largo m"><img src="../assets/questao-mesmo.jpg" alt="Teo in the coffee episode and in the kitchen episode, with the same face and the same clothes" loading="lazy" width="1000" height="500"></figure><div class="duas"><div class="bloco"><h3>The sheet</h3><p>Each character has hair, shirt color, pants color and skin color written once. Change the sheet and he changes in every episode.</p></div><div class="bloco"><h3>What you change</h3><p>The idea, the lines and the scenes. The characters, the rooms, the captions, the sound and the test come ready.</p></div></div></div></div></section>
+<section id="partes"><div class="wrap"><p class="kicker">The kit's 4 ideas</p><h2>What makes a short like this work</h2><p class="sub">None of them depends on the coffee story: change the idea and the kit stays the same.</p><div class="jeitos-l">
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-virada.mp4" poster="../assets/parte-virada.jpg" muted loop playsinline data-auto preload="none" aria-label="Teo wakes up and finds the coffee and the note on the nightstand"></video></figure></div><div class="jl-txt"><p class="num">Idea 1</p><h3>The story has a twist</h3><p class="bom">So the ending sticks in the mind.</p><p>The object that showed the habit comes back at the end from the other side. He used to serve the coffee; on day 21, the coffee is for him. Between the beginning and the twist, three or four milestones, each one changing the situation.</p><p class="analogia"><b>Like in everyday life:</b> the joke that's only funny because the first sentence set it up.</p></div></article>
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-turma.mp4" poster="../assets/parte-turma.jpg" muted loop playsinline data-auto preload="none" aria-label="Teo and Lia on the sofa, in a new episode"></video></figure></div><div class="jl-txt"><p class="num">Idea 2</p><h3>The cast stays, the episode changes</h3><p class="bom">So the audience recognizes the characters.</p><p>Characters, rooms, cameras and graphics stay stored in the kit. The episode is a single file with the list of scenes. In the second episode, Teo tries to cook, and he's still Teo.</p><p class="analogia"><b>Like in everyday life:</b> the cast of a soap opera: the episode changes, the actors are the same.</p></div></article>
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><video src="../assets/parte-palavra.mp4" poster="../assets/parte-palavra.jpg" muted loop playsinline data-auto preload="none" aria-label="The message bubble appears when the voice says replied"></video></figure></div><div class="jl-txt"><p class="num">Idea 3</p><h3>Each scene waits for the word</h3><p class="bom">So image and voice move together.</p><p>The scene doesn't say "at 9 seconds". It says "when the voice says replied". If you re-record the voice more slowly, the scenes follow on their own.</p><p class="analogia"><b>Like in everyday life:</b> the musician comes in when the singer reaches the chorus, not when the clock says so.</p></div></article>
+  <article class="jeito-l"><div class="jl-diag"><figure class="clip"><img src="../assets/parte-luz.jpg" alt="The same cast in morning light, night light, afternoon light and tender light" loading="lazy" width="720" height="1280"></figure></div><div class="jl-txt"><p class="num">Idea 4</p><h3>The light tells what they feel</h3><p class="bom">So emotion shows up without anyone explaining it.</p><p>Morning is warm cream. Night is navy blue: the night he oversleeps. At the twist, the light turns pink. The face helps too: eyebrows, gaze, mouth and blushing cheeks change with the scene.</p><p class="analogia"><b>Like in everyday life:</b> the low light of a restaurant on a special dinner.</p></div></article>
+</div><div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>Code-based kit</th><th>AI video generator</th></tr></thead><tbody>
+  <tr><th>Character in episode 20</th><td>same as in episode 1</td><td>in many generators, the face and clothes change from one clip to the next</td></tr><tr><th>Fixing a scene</th><td>change one line and render again</td><td>requires another clip</td></tr><tr><th>Cost per video</th><td>nothing beyond the AI subscription</td><td>usually credits per generated video</td></tr><tr><th>Style</th><td>toy-like characters</td><td>can look filmed</td></tr></tbody></table></div></div></section>
+<section id="importantes"><div class="wrap"><p class="kicker">Key questions</p><h2>Two doubts before you start</h2>
+  <div class="questao"><h3 class="q-tit"><span>1</span>What if the message goes by too fast to read?</h3><p class="sub">It happened in the example. The note "Today's on me." stayed on screen for 1.45 seconds.</p><figure class="clip alto"><img src="../assets/questao-leitura.jpg" alt="The note Today's on me next to the alarm clock reading 7:00" loading="lazy" width="540" height="960"></figure>
+  <div class="duas"><div class="bloco"><h3>How it was found</h3><p>The kit's test measures each message: 0.8 seconds plus a little per letter. That one needed 2.18 seconds and failed.</p></div><div class="bloco"><h3>What changed</h3><p>The message now continues into the next scene, and the test passed. The same test runs on your episode.</p></div></div></div>
+  <div class="questao"><h3 class="q-tit"><span>2</span>Is Teo in episode 2 really the same Teo?</h3><p class="sub">Yes. The model episode doesn't draw Teo again: it uses the same sheet as the example.</p><figure class="largo m"><img src="../assets/questao-mesmo.jpg" alt="Teo in the coffee episode and in the kitchen episode, with the same face and the same clothes" loading="lazy" width="1000" height="500"></figure><div class="duas"><div class="bloco"><h3>The sheet</h3><p>Each character has hair, shirt color, pants color and skin color written down once. Change the sheet and he changes in every episode.</p></div><div class="bloco"><h3>What you change</h3><p>The idea, the lines and the scenes. The characters, rooms, captions, sound and test come ready.</p></div></div></div></div></section>
 <section id="precisa"><div class="wrap"><p class="kicker">Before installing</p><h2>What you need and what it doesn't promise</h2><div class="duas">
-  <div class="bloco"><h3>You need</h3><ul class="lista sim"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A computer</strong><span>We tested on Linux with an NVIDIA graphics card. Without a card it works, just slower. Windows and Mac were not tested. The AI will ask you to install free programs: Node, Python with numpy, FFmpeg and Playwright, which brings the Chromium browser.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Claude Code or Codex</strong><span>They are AIs that work with files on your computer, asking your permission first.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A voice</strong><span>Yours, recorded on your phone, works: the kit converts the file. You can also practice without a voice.</span></div></li></ul></div>
-  <div class="bloco"><h3>The kit doesn't promise</h3><ul class="lista"><li><div><strong>Video in one click</strong><span>You approve the text and check the contact sheet.</span></div></li><li><div><strong>Mouth synced to the speech</strong><span>The story is narrated. The mouth shows emotion, not syllables.</span></div></li><li><div><strong>Any setting</strong><span>A bedroom, a kitchen and a living room come included. Another room the AI can build, with more work.</span></div></li></ul></div></div></div></section>
-<section id="comecar"><div class="wrap"><div class="col"><p class="kicker">In practice</p><h2>To start, paste this request into your AI</h2>
-  <ol class="tres"><li><p>Open <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> in a new, empty folder.</p></li><li><p>Swap in your story and paste the request.</p></li><li><p>Approve the text, check the contact sheet, and say yes only when you like it.</p></li></ol>
-  <div class="pedido"><div class="pedido-barra"><p>After pasting, replace [YOUR STORY] with yours.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copy the request</span></button></div>
-<pre id="pedidoTxt">Download the repository https://github.com/inematds/turma-3d and read README.md, PROMPT.md, PLAYBOOK.md and CLAUDE.md. I want a new episode with the cast of characters. STORY: [YOUR STORY: a habit of someone that changes in one day]. Before touching anything, check whether my computer has what it needs and tell me in simple language what is missing. Follow PROMPT.md: show me only the lines and the list of scenes first. Voice and video only after my "approved". Show me the contact sheet before the full video.</pre></div><span class="vh" id="aviso" role="status" aria-live="polite"></span>
-  <div class="cartoes3"><div class="bloco"><h3>Want the full prompt?</h3><p class="mut">It's in <a href="https://github.com/inematds/turma-3d/blob/main/PROMPT.md" target="_blank" rel="noopener">PROMPT.md (in Portuguese)</a>: the 30-second structure, the look, the graphics and the approval gates, ready to paste.</p></div><div class="bloco"><h3>Where to download?</h3><p class="mut">In the repository: <a href="https://github.com/inematds/turma-3d" target="_blank" rel="noopener">github.com/inematds/turma-3d</a></p></div><div class="bloco"><h3>Is it technical?</h3><p class="mut">The installation is in the <a href="https://github.com/inematds/turma-3d/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README (in Portuguese)</a>. To build from scratch, follow the <a href="https://github.com/inematds/turma-3d/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook (in Portuguese)</a>.</p></div></div></div></div></section>
+  <div class="bloco"><h3>You need</h3><ul class="lista sim"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A computer</strong><span>We tested on Linux with an NVIDIA graphics card. Without a card it works, just slower. Windows and Mac were not tested: ask the AI to check before you start. The AI will ask you to install free programs: Node, Python with numpy, FFmpeg and Playwright, which brings the Chromium browser.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Claude Code or Codex</strong><span>These are AIs that work on files on your computer, asking permission first.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A voice</strong><span>Yours, recorded on your phone, will do: the kit converts the file. You can rehearse without a voice.</span></div></li></ul></div>
+  <div class="bloco"><h3>The kit doesn't promise</h3><ul class="lista"><li><div><strong>Video in one click</strong><span>You approve the text and check the contact sheet.</span></div></li><li><div><strong>Mouth synced to speech</strong><span>The story is narrated. The mouth shows emotion, not syllables.</span></div></li><li><div><strong>Any setting</strong><span>Bedroom, kitchen and living room come included. Another room the AI can build, with more work.</span></div></li></ul></div></div></div></section>
+<section id="comecar"><div class="wrap"><div class="col"><p class="kicker">In practice</p><h2>To start, paste this prompt into your AI</h2>
+  <ol class="tres"><li><p>Open <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> in a new, empty folder. Never used it? Install it from the link and open an empty folder in it.</p></li><li><p>Swap in your story and paste the prompt. The file names in the prompt are for the AI: you don't need to open anything.</p></li><li><p>Approve the text, check the contact sheet, and say yes only when you like it.</p></li></ol>
+  <div class="pedido"><div class="pedido-barra"><p>After pasting, replace [YOUR STORY] with yours.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copy the prompt</span></button></div>
+<pre id="pedidoTxt">Download the repository https://github.com/inematds/turma-3d and read README.md, PROMPT.md, PLAYBOOK.md and CLAUDE.md. I want a new episode with the cast of characters. STORY: [YOUR STORY: a habit of someone's that changes in one day]. Before touching anything, check whether my computer has what it needs and tell me in plain language what is missing. Follow PROMPT.md: show me only the lines and the list of scenes first. Voice and video only after my "approved". Show me the contact sheet before the full video.</pre></div><span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3"><div class="bloco"><h3>Want the full prompt?</h3><p class="mut">It's in <a href="https://github.com/inematds/turma-3d/blob/main/PROMPT.md" target="_blank" rel="noopener">PROMPT.md</a>: the 30-second structure, the look, the graphics and the approval gates, ready to paste.</p></div><div class="bloco"><h3>Where to download?</h3><p class="mut">In the repository: <a href="https://github.com/inematds/turma-3d" target="_blank" rel="noopener">github.com/inematds/turma-3d</a></p></div><div class="bloco"><h3>Is it technical?</h3><p class="mut">The installation is in the <a href="https://github.com/inematds/turma-3d/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README</a>. To build from scratch, follow the <a href="https://github.com/inematds/turma-3d/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div></div></div></div></section>
 <section id="video"><div class="wrap"><p class="kicker">Videos</p><h2>The explainer video is coming</h2>
-  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-  <p class="sub">It is in production. Meanwhile, <a href="#filme">watch the example episode</a>.</p></div></section>
-<section id="prova"><div class="wrap"><p class="kicker">Measured</p><h2>Measured on 12/03/2026, on our computer</h2><div class="numeros">
-  <div class="numero"><b>28 s</b><span>to draw the 1,008 frames of the 33-second example, with an NVIDIA GB10 graphics card, from a computer made for AI.</span></div><div class="numero"><b>7 of 7</b><span>frames came out identical when we asked again, in a different order.</span></div><div class="numero"><b>4 of 4</b><span>tests passed in both episodes: kit with no story inside, lines and timings, repeatable frame, reading time and safe area.</span></div><div class="numero"><b>9 of 9</b><span>voice lines checked by transcription before the video.</span></div></div>
-  <p class="sub">The video went through four reviews by people who didn't make it. The first one failed it (score 7: an eye sticking out of the head in profile and an emoji on top of the badge). The next ones approved it, and the last one gave it an 8.</p></div></section>
-<section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Questions</p><h2>Questions before you start</h2><div class="faq">
-  <details><summary>Do I need to program?</summary><p>You don't need to write code: the AI writes it. You approve the text, look at the contact sheet and ask for fixes.</p></details>
-  <details><summary>Does it cost anything?</summary><p>The kit is free and open. The AI comes through the subscription you already have. There is no credit per video.</p></details>
+  <!-- VIDEO: the project's explainer video goes here once published -->
+  <p class="sub">It's in production. In the meantime, <a href="#filme">watch the example episode</a>.</p></div></section>
+<section id="prova"><div class="wrap"><p class="kicker">Measured</p><h2>The numbers from December 3, 2026, on our computer</h2><div class="numeros">
+  <div class="numero"><b>28 s</b><span>to render the 1,008 frames of the 33-second example, with an NVIDIA GB10 card, on a computer built for AI.</span></div><div class="numero"><b>7 of 7</b><span>frames came out identical when we asked again, in a different order.</span></div><div class="numero"><b>4 of 4</b><span>tests passed in both episodes: kit with no story inside, lines and timings, repeatable frame, reading and safe area.</span></div><div class="numero"><b>9 of 9</b><span>voice lines checked by transcription before the video.</span></div></div>
+  <p class="sub">The video went through four reviews by someone who didn't make it. The first one failed it (grade 7: an eye sticking out of the head in profile and an emoji on top of the badge). The following ones approved it, and the last one gave it an 8.</p></div></section>
+<section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Questions</p><h2>Quick answers</h2><div class="faq">
+  <details><summary>Do I need to code?</summary><p>You don't need to write code: the AI writes it. You approve the text, look at the contact sheet and ask for corrections.</p></details>
+  <details><summary>Does it cost anything?</summary><p>The kit is free and open. The AI comes through whatever subscription you already have. There are no credits per video.</p></details>
   <details><summary>Can I create my own characters?</summary><p>Yes. Each character is a sheet with hair (quiff, bob, bun or curly) and the colors of clothes and skin. Ask the AI for a new sheet.</p></details>
-  <details><summary>Can I use it on my channel?</summary><p>The code has an MIT license, which allows you to use and change it. Swap the INEMA logo for yours on the final card.</p></details>
-  <details><summary>Does it make horizontal video?</summary><p>Today the kit outputs vertical video, 1080 by 1920, for Reels, Shorts and TikTok. Horizontal hasn't been done.</p></details></div></div></div></section>
-<section class="fecho"><div class="wrap"><h2>What story with a twist would you tell in 30 seconds?</h2><p>Come tell it and see other free kits at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the internet.</p><div class="cta"><a class="btn" href="#comecar">Go to the request</a></div></div></section>
+  <details><summary>Can I use it on my channel?</summary><p>The code is under the MIT license, which allows using and changing it. Replace the INEMA logo with yours on the end card.</p></details>
+  <details><summary>Does it make horizontal video?</summary><p>Today the kit outputs vertical, 1080 by 1920, for Reels, Shorts and TikTok. Horizontal hasn't been done.</p></details></div></div></div></section>
+<section class="fecho"><div class="wrap"><h2>What story with a twist would you tell in 30 seconds?</h2><p>Come tell it and see other free kits at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p><div class="cta"><a class="btn" href="#comecar">Go to the prompt</a></div></div></section>
 </main>
 <footer><div class="wrap"><nav aria-label="Footer"><span>Turma 3D · INEMA kit</span><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><a href="https://github.com/inematds/turma-3d" target="_blank" rel="noopener">GitHub</a></nav><button class="tema" id="tema" type="button">Light theme</button></div></footer>
 
 <script>
 (function(){
-  /* tema: sai do topo e vai para o rodapé */
+  /* theme: moved from the top to the footer */
   var K='turma-3d-theme', b=document.body, t=document.getElementById('tema');
-  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Dark theme' : 'Light theme'; }
   try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
   rot();
   t.addEventListener('click',function(){
@@ -450,12 +450,12 @@
     try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
   });
 
-  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  /* copy the prompt: direct copy first (works with the page opened as a file), then the clipboard */
   var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
       tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
-  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+  function ok(){ lb.textContent='Copied'; av.textContent='Prompt copied.'; clearTimeout(timer);
     timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
-  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+  function falhou(){ lb.textContent='Select the text and copy'; var r=document.createRange(); r.selectNodeContents(tx);
     var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
   function direto(){
     var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
@@ -463,20 +463,20 @@
     var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(a); return feito;
   }
-  var tp=document.getElementById('copiarTopo'); if(tp) tp.addEventListener('click',function(){ bt.click(); });   /* copia e desce até o pedido */
+  var tp=document.getElementById('copiarTopo'); if(tp) tp.addEventListener('click',function(){ bt.click(); });   /* copies and scrolls down to the prompt */
   bt.addEventListener('click',function(){
     if(direto()){ ok(); return; }
     var resolvido=false;
     function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
     if(navigator.clipboard && navigator.clipboard.writeText){
       try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
-      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+      setTimeout(fim(falhou),1500);   /* if the browser doesn't respond, leave the text selected */
     }else{ falhou(); }
   });
 })();
 </script>
 <script>
-/* clipes: tocam só quando aparecem; com movimento reduzido ficam parados e ganham controles */
+/* clips: play only when visible; with reduced motion they stay paused and get controls */
 (function(){var vs=[].slice.call(document.querySelectorAll('video[data-auto]'));
 if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
