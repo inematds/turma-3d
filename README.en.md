@@ -6,7 +6,7 @@
 
 [English](README.en.md) · [Español](README.es.md) · [Guide](https://inematds.github.io/turma-3d/guia/en/) · [The prompt](PROMPT.md) (in Portuguese) · [Build from scratch (playbook)](PLAYBOOK.md) (in Portuguese)
 
-🎬 Video: <!-- VIDEO: o explicativo entra aqui quando sair --> sample episode at [`guia/assets/exemplo.mp4`](guia/assets/exemplo.mp4)
+🎬 Video: https://www.youtube.com/watch?v=GVj5gOTvprQ · sample episode at [`guia/assets/exemplo.mp4`](guia/assets/exemplo.mp4)
 
 ## What it is
 
